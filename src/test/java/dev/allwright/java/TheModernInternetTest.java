@@ -3,6 +3,7 @@ package dev.allwright.java;
 import dev.allwright.client.Allwright;
 import dev.allwright.client.Browser;
 import dev.allwright.client.Page;
+import dev.allwright.client.WaitForSelectorOptions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,13 +21,9 @@ public class TheModernInternetTest {
 
         Page page = browser.page();
 
-        page.goTo("https://example.com");
-
-        String title = page.locator("h1").textContent().text();
-        System.out.println(title);
-
-        page.locator("xpath=//h1").highlight();
-        page.close();
+        page.goTo("https://themoderninternet.vercel.app");
+        page.click("//*[@data-slot='card' and .//*[text()='Form Inputs']]//button");
+        page.locator("//h1[text()='Form Inputs']").waitFor(new WaitForSelectorOptions(10000,true));
     }
 
     @AfterEach
